@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصميم شهائد التقدير الذكي | nag3mad</title>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap');
+:root{--navy:#14367d;--gold:#c5a059;--ink:#1e293b;--muted:#64748b;--bg:#f3f6fb;--card:#fff;--line:#e2e8f0;--shadow:0 12px 32px rgba(15,35,75,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',Tahoma,sans-serif}
+header{background:linear-gradient(120deg,#10295d,#1b478e);color:#fff;padding:24px 5%;box-shadow:var(--shadow)}
+header .top{max-width:1500px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(21px,3vw,32px);margin:0;font-weight:800}header p{margin:5px 0 0;color:#dbeafe;font-size:13px}
+.status{font-size:12px;background:#ffffff1c;border:1px solid #ffffff40;border-radius:30px;padding:8px 13px}
+main{max-width:1500px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:minmax(320px,480px) minmax(0,1fr);gap:22px;align-items:start}
+.panel,.preview-panel{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.panel{padding:20px}.section{padding-bottom:18px;margin-bottom:18px;border-bottom:1px solid var(--line)}.section:last-child{border:0;margin:0;padding:0}
+h2{font-size:17px;margin:0 0 14px;color:#18366f}.section h3{font-size:14px;margin:0 0 10px;color:#334155}
+label{display:block;font-size:12px;font-weight:700;margin:10px 0 6px;color:#475569}
+input,select,textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:10px 12px;font:inherit;font-size:13px;background:#fff;color:#1e293b;outline:none}
+input:focus,select:focus,textarea:focus{border-color:#5278bd;box-shadow:0 0 0 3px #dbeafe}
+textarea{min-height:82px;resize:vertical}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font-family:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:700;font-size:13px;transition:.18s}
+button:hover{filter:brightness(.97);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.primary{background:#173b7d;color:#fff}.gold{background:#c5a059;color:#172554}.soft{background:#edf2fa;color:#1e3a70;border:1px solid #d7e1f1}.danger{background:#fff1f2;color:#be123c;border:1px solid #fecdd3}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}
+.pills{display:flex;gap:7px;flex-wrap:wrap}.pill{background:#f1f5f9;color:#475569;border:1px solid #dbe3ed}.pill.active{background:#e4edff;border:1px solid #7695cf;color:#173b7d}.role-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.target-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.font-preview{margin-top:8px;padding:10px 12px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc;text-align:center;font-size:23px;color:#173b7d;min-height:52px;display:flex;align-items:center;justify-content:center}
+.small{font-size:11px;color:var(--muted);line-height:1.7}.hidden{display:none!important}
+input[type=color]{height:42px;padding:4px}input[type=range]{padding:0;accent-color:#1d4b91}
+.preview-panel{position:sticky;top:14px;padding:16px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap}.preview-head h2{margin:0}
+.canvas-wrap{background:#e8edf5;padding:14px;border-radius:14px;overflow:auto;text-align:center}
+canvas{display:block;max-width:100%;height:auto;margin:auto;background:white;box-shadow:0 6px 22px #1e293b24}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1;min-width:130px}
+.range-line{display:grid;grid-template-columns:1fr 58px;gap:10px;align-items:center}.value{font-size:12px;color:#64748b;text-align:left}
+footer{text-align:center;color:#718096;font-size:11px;padding:22px} .watermark-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px} .checkline{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;color:#475569;margin:10px 0}.checkline input{width:auto}.save-note{color:#166534!important}.preset-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px}.preset{position:relative;min-height:74px;padding:8px;border:2px solid #dbe3ed;border-radius:12px;text-align:right;overflow:hidden;color:#fff;text-shadow:0 1px 2px #0008}.preset span{position:relative;z-index:1;display:block;font-size:12px}.preset small{position:relative;z-index:1;display:block;font-size:10px;opacity:.9;margin-top:3px}.preset:before{content:"";position:absolute;inset:0;opacity:.95}.preset[data-preset="classic"]:before{background:linear-gradient(135deg,#14367d,#2d5ca0 55%,#c5a059)}.preset[data-preset="royal"]:before{background:linear-gradient(135deg,#081b4b,#173b7d 55%,#d6b56b)}.preset[data-preset="emerald"]:before{background:linear-gradient(135deg,#073b3a,#18756c 55%,#b8d8a8)}.preset[data-preset="sunset"]:before{background:linear-gradient(135deg,#7b284f,#d65b5b 55%,#f5bd72)}.preset[data-preset="lavender"]:before{background:linear-gradient(135deg,#35205f,#8064b7 58%,#e4b9dc)}.preset[data-preset="minimal"]:before{background:linear-gradient(135deg,#3c3a36,#8a744d 55%,#e9dfc8)}.preset[data-preset="science"]:before{background:linear-gradient(135deg,#063b66,#0d86a5 55%,#8ee5e2)}.preset.active{border-color:#173b7d;box-shadow:0 0 0 3px #dbeafe}.preset-thumb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}.preset-preview{display:block;width:100%;height:92px;border:1px solid #dbe3ed;border-radius:10px;background:#f8fafc;cursor:pointer;box-shadow:0 3px 10px #1e293b18}.preset-preview:hover{outline:3px solid #dbeafe}.import-box{background:#f8fafc;border:1px dashed #b8c8df;border-radius:12px;padding:10px;margin-top:10px}.import-box textarea{min-height:95px}.import-actions{display:flex;gap:8px;flex-wrap:wrap}.import-actions button{flex:1;min-width:130px}.font-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.font-fields>div{padding:8px;border:1px solid #e2e8f0;border-radius:10px;background:#fbfdff}.font-fields label{margin-top:0}.font-fields select{margin-bottom:5px}.font-fields input[type=range]{width:100%}.preset.active:after{content:"✓";position:absolute;left:8px;top:6px;width:20px;height:20px;border-radius:50%;background:#fff;color:#173b7d;text-align:center;text-shadow:none;font-weight:800;z-index:2}
+.modal-backdrop{position:fixed;inset:0;background:#0f172acc;display:grid;place-items:center;padding:16px;z-index:20}
+.modal{width:min(650px,100%);max-height:90vh;overflow:auto;background:white;border-radius:18px;padding:22px;box-shadow:0 25px 80px #0005}
+.modal-head{display:flex;justify-content:space-between;align-items:center}.chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:9px}.chip{background:#eef3fb;color:#21477f;border:1px solid #d6e2f4;padding:7px 10px;font-size:11px}
+@media(max-width:950px){main{grid-template-columns:1fr}.preview-panel{position:static;grid-row:1}.panel{grid-row:2}}
+@media(max-width:520px){.role-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.role-grid .pill{padding:8px 5px;font-size:11px}.target-grid{grid-template-columns:repeat(2,minmax(0,1fr))}main{padding:0 10px;margin:12px auto;gap:12px}.panel,.preview-panel{padding:14px}.grid2{grid-template-columns:1fr 1fr}.actions button{min-width:100%}}
+@media print{body{background:white}header,main>.panel,.preview-head,.actions,footer{display:none!important}main{display:block;margin:0;padding:0}.preview-panel{border:0;box-shadow:none;padding:0;position:static}.canvas-wrap{padding:0;background:white}canvas{width:100vw;height:auto;max-width:none;box-shadow:none}@page{size:landscape;margin:0}}
+</style>
+</head>
+<body>
+<header><div class="top"><div><h1>تصميم شهائد التقدير الذكي</h1><p>إعداد الأستاذ nag3mad · أداة عربية لتصميم شهادات التقدير</p></div><div class="status">يعمل مباشرة من المتصفح · لا يتطلب تثبيتاً</div></div></header>
+<main>
+<section class="panel">
+  <div class="section">
+    <h2>١. بيانات الشهادة</h2>
+    <label>نوع الشهادة</label>
+    <div class="role-grid" id="roleButtons">
+      <button class="pill" data-mode="student">طالب لمعلم</button>
+      <button class="pill active" data-mode="teacher">معلم لطالب</button>
+      <button class="pill" data-mode="school">إدارة المدرسة</button>
+    </div>
+    <div id="schoolTargets" class="hidden" style="margin-top:10px">
+      <label>الفئة المكرّمة</label><div class="target-grid">
+        <button class="pill" data-target="student">طالب / طالبة</button>
+        <button class="pill active" data-target="teacher">معلم / معلمة</button>
+        <button class="pill" data-target="admin">إداري / إدارية</button>
+        <button class="pill" data-target="staff">عامل / عاملة</button>
+      </div>
+    </div>
+    <label>أسلوب الصياغة</label>
+    <select id="tone"><option value="eloquent">أدبي فصيح</option><option value="formal">رسمي</option><option value="warm">تحفيزي دافئ</option></select>
+    <label>نظام الشهادة</label>
+    <div class="pills"><button class="pill active" id="singleMode">فردية</button><button class="pill" id="batchMode">جماعية / عدة أسماء</button></div>
+    <div class="grid2"><div><label id="senderLabel">اسم المعلم / المعلمة</label><input id="sender" value="محمد بن عبدالله"></div><div><label>المادة التي يدرسها</label><input id="subject" value="التربية الفنية" placeholder="مثال: الرياضيات"></div></div><div id="recipientWrap"><label id="recipientLabel">اسم الطالب / الطالبة</label><input id="recipient" value="أحمد بن خالد"></div>
+    <label>اسم الصف والشعبة</label><input id="className" value="الصف الثاني ثانوي / شعبة أ" placeholder="مثال: الصف الثالث / شعبة أ">
+    <div id="batchWrap" class="hidden"><label>أسماء المكرّمين (كل اسم في سطر)</label><textarea id="batchNames" placeholder="أحمد محمد&#10;سارة خالد&#10;..."></textarea><div class="row"><button class="soft" id="prevBtn">السابق</button><button class="soft" id="nextBtn">التالي</button><span class="small" id="pageStatus" style="text-align:center;padding:9px">1 من 1</span></div></div>
+    <label>الجهة / ترويسة الشهادة</label><input id="org" value="وزارة التعليم • إدارة المدرسة">
+    <label>عنوان الشهادة</label><input id="certTitle" value="شهادة شكر وتقدير">
+    <label>العبارة التمهيدية</label><textarea id="intro">يسر معلم المادة أن يتقدم بخالص التهنئة والتقدير إلى الطالب النجيب</textarea>
+    <label>نص الشهادة</label><textarea id="body">وذلك تقديراً لإبداعها وتميزها الفني، ومشاركتها الفاعلة في أنشطة القسم. سائلين المولى عز وجل لها مزيداً من التألق والنجاح.</textarea>
+    <div class="grid2"><div><label>التاريخ</label><input id="date" type="date" value="2026-12-19"></div><div><label>اتجاه الشهادة</label><select id="orientation"><option value="landscape">عرضي</option><option value="portrait">طولي</option></select></div></div>
+  </div>
+  <div class="section">
+    <h2>٢. المظهر والتنسيق</h2>
+    <label>الثيم اللوني</label><div class="pills" id="themes"><button class="pill active" data-theme="navy">أزرق مؤسسي</button><button class="pill" data-theme="emerald">زمردي</button><button class="pill" data-theme="warm">ذهبي دافئ</button></div>
+    <label>نوع الخط</label><select id="font"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select>
+    <div class="font-preview" id="fontPreview" aria-live="polite">أبجد هوز</div>
+    <div class="grid2"><div><label>لون العنوان</label><input id="titleColor" type="color" value="#14367d"></div><div><label>لون الاسم</label><input id="nameColor" type="color" value="#c5a059"></div><div><label>لون النص</label><input id="bodyColor" type="color" value="#1e293b"></div><div><label>لون المرسل</label><input id="senderColor" type="color" value="#14367d"></div></div>
+    <label>حجم العنوان <span id="titleSizeVal" class="value">96px</span></label><input id="titleSize" type="range" min="48" max="125" value="96">
+    <label>حجم اسم المكرّم <span id="nameSizeVal" class="value">82px</span></label><input id="nameSize" type="range" min="45" max="115" value="82">
+    <label>حجم النص <span id="bodySizeVal" class="value">42px</span></label><input id="bodySize" type="range" min="26" max="60" value="42">
+    <label>حجم اسم المرسل <span id="senderSizeVal" class="value">42px</span></label><input id="senderSize" type="range" min="25" max="58" value="42">
+    <h3 style="margin-top:16px">تخصيص الخط لكل حقل داخل الشهادة</h3><p class="small">اختر نوع الخط وحجمه مباشرة لكل حقل؛ وتُطبّق المسافات الرسمية تلقائياً بين الأسطر.</p>
+    <div class="font-fields"><div><label>الجهة / الترويسة</label><select id="fontOrg"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeOrg" type="range" min="24" max="58" value="44"></div><div><label>عنوان الشهادة</label><select id="fontTitle"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeTitle" type="range" min="48" max="125" value="96"></div><div><label>العبارة التمهيدية</label><select id="fontIntro"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeIntro" type="range" min="26" max="60" value="42"></div><div><label>اسم المكرّم</label><select id="fontName"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeName" type="range" min="45" max="115" value="82"></div><div><label>الصف والشعبة</label><select id="fontClass"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeClass" type="range" min="26" max="60" value="42"></div><div><label>نص الشهادة</label><select id="fontBody"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeBody" type="range" min="26" max="60" value="42"></div><div><label>اسم المرسل</label><select id="fontSender"><option value="'Cairo',sans-serif">Cairo</option><option value="'Amiri',serif">Amiri</option><option value="'Tajawal',sans-serif">Tajawal</option><option value="Tahoma,sans-serif">Tahoma</option></select><input id="sizeSender" type="range" min="25" max="58" value="42"></div></div>
+  </div>
+  <div class="section">
+    <h2>٣. ضبط موضع الكتابة وملاءمة القالب</h2>
+    <label>إنزال مجموعة النصوص نحو التوقيع <span id="verticalShiftVal" class="value">+100px</span></label>
+    <input id="verticalShift" type="range" min="-80" max="320" step="5" value="100">
+    <label>إبعاد النص عن الأشرطة الجانبية <span id="safeMarginVal" class="value">18%</span></label>
+    <input id="safeMargin" type="range" min="5" max="35" step="1" value="18">
+    <label>تحريك النص يميناً ويساراً <span id="horizontalShiftVal" class="value">0px</span></label>
+    <input id="horizontalShift" type="range" min="-500" max="500" step="10" value="0">
+    <div class="row" style="margin-top:10px">
+      <button class="gold" id="smartFit">✨ ملاءمة ذكية للقالب</button>
+      <button class="soft" id="resetLayout">إعادة ضبط الموضع</button>
+    </div>
+    <p class="small">تُبقي الملاءمة الذكية النص داخل المنطقة الوسطى الآمنة لتجنب الأشرطة والزخارف الجانبية. ويمكنك ضبط الموضع يدوياً بالسحب على المؤشرات.</p>
+  </div>
+  <div class="section">
+    <h2>٤. الخطوط العربية الإضافية</h2>
+    <label>تحميل خط جديد (TTF / OTF / WOFF / WOFF2)</label>
+    <input type="file" id="fontFile" accept=".ttf,.otf,.woff,.woff2,font/*">
+    <div class="row"><button class="soft" id="saveFont">حفظ الخط على هذا الجهاز</button><button class="soft" id="clearFont">إزالة الخط الإضافي</button></div>
+    <p class="small" id="fontStatus">يمكن تحميل الخط واستخدامه فوراً، ثم حفظه ليستعيده المتصفح في الزيارة القادمة على الجهاز نفسه.</p>
+  </div>
+  <div class="section">
+    <h2>٥. الشعار والقالب</h2>
+    <label>شعار المدرسة</label><input type="file" id="logoFile" accept="image/*"><div class="row"><button class="soft" id="removeLogo">إزالة الشعار</button></div>
+    <label>مكان شعار المدرسة</label><select id="logoPosition"><option value="top">فوق الشهادة</option><option value="bottom">تحت الشهادة</option><option value="right">يمين الشهادة</option><option value="left">يسار الشهادة</option></select>
+    <label class="checkline"><input type="checkbox" id="logoWatermark" checked> إضافة علامة مائية كبيرة شفافة للشعار في الوسط</label>
+    <div class="watermark-controls"><div><label>شفافية العلامة المائية <span id="logoOpacityVal" class="value">8%</span></label><input id="logoOpacity" type="range" min="2" max="18" value="8"></div><div><label>حجم العلامة المائية <span id="logoWatermarkSizeVal" class="value">44%</span></label><input id="logoWatermarkSize" type="range" min="25" max="65" value="44"></div></div>
+    <label>قوالب جاهزة عصرية</label><div class="preset-grid" id="presetGrid"><button class="preset active" data-preset="classic"><span>أزرق رسمي</span><small>أزرق مؤسسي</small></button><button class="preset" data-preset="royal"><span>إطار ملكي هادئ</span><small>مناسب للتكريم الرسمي</small></button><button class="preset" data-preset="emerald"><span>أخضر رسمي</span><small>لشهادات التميز</small></button><button class="preset" data-preset="sunset"><span>رمادي دافئ</span><small>للمناسبات المدرسية</small></button><button class="preset" data-preset="lavender"><span>موف رسمي هادئ</span><small>للموهبة والإبداع</small></button><button class="preset" data-preset="minimal"><span>بيج احترافي</span><small>تصميم هادئ عصري</small></button><button class="preset" data-preset="science"><span>سماوي أكاديمي</span><small>للعلوم والابتكار</small></button><button class="preset" data-preset="sky"><span>أزرق سماوي</span><small>هادئ ومشرق للمتميزين</small></button></div>
+    <div class="import-box"><label>استيراد أسماء المكرّمين دفعة واحدة</label><input type="file" id="namesFile" accept=".docx,.xlsx,.xls,.csv,.txt"><label>أو الصق الأسماء، اسماً في كل سطر</label><textarea id="namesPaste" placeholder="أحمد محمد
+سارة خالد
+..." ></textarea><div class="import-actions"><button class="soft" id="importNames">إضافة الأسماء إلى القائمة</button><button class="soft" id="clearImportedNames">مسح القائمة</button></div><p class="small" id="importStatus">يمكن استيراد ملف Word أو Excel أو CSV، ثم إنشاء الشهادات وتنزيلها باسم كل مكرّم.</p></div></div>
+    <label>قالب / خلفية مرفوعة</label><input type="file" id="templateFile" accept="image/*"><div class="row"><button class="soft" id="removeTemplate">إزالة القالب</button><button class="soft" id="hideFrame">إخفاء الإطار فوق القالب: لا</button></div>
+    <p class="small">التوقيع الرقمي السفلي ثابت ويظهر تلقائياً على جميع القوالب.</p>
+    <p class="small">تُحفظ الصور محلياً في هذا المتصفح عند اختيار حفظ الأصول، ولا تُرفع إلى أي خادم.</p>
+    <button class="soft" id="saveAssets">حفظ الشعار والقالب على هذا الجهاز</button>
+  </div>
+  <div class="section">
+    <h2>٦. المساعد الذكي للصياغة</h2>
+    <p class="small">أنشئ نصاً مناسباً حسب الجهة المرسلة والمكرّم وسبب التكريم، ثم طبّقه على الشهادة.</p>
+    <button class="primary" id="openAi">✨ فتح المساعد الذكي</button>
+  </div>
+</section>
+<section class="preview-panel">
+  <div class="preview-head"><h2>المعاينة المباشرة</h2><span class="small" id="resolution">2526 × 1785 بكسل</span></div>
+  <div class="canvas-wrap"><canvas id="certCanvas" width="2526" height="1785"></canvas></div>
+  <div class="actions"><button class="primary" id="downloadPng">تنزيل الشهادة PNG</button><button class="primary" id="downloadPdf">تصدير الشهادة PDF</button><button class="gold" id="downloadPdfAll">تصدير الشهادات PDF</button><button class="gold" id="downloadZip">تنزيل الشهادات ZIP</button><button class="soft" id="printBtn">طباعة / حفظ PDF</button></div>
+  <p class="small">للحصول على PDF اختر «طباعة / حفظ PDF» ثم اختر حفظ بتنسيق PDF من نافذة الطباعة.</p>
+</section>
+</main>
+<footer id="appFooter">مصمم شهادات التقدير الذكـــnag3madــي</footer>
+
+<div class="modal-backdrop hidden" id="aiBackdrop"><div class="modal">
+ <div class="modal-head"><h2>المساعد الذكي لصياغة الشهادة</h2><button class="danger" id="closeAi">إغلاق</button></div>
+ <label>نوع الشهادة</label><select id="aiRole"><option value="teacher">معلم لطالب</option><option value="student">طالب لمعلم</option><option value="school_teacher">إدارة المدرسة لمعلم</option><option value="school_student">إدارة المدرسة لطالب</option><option value="school_admin">إدارة المدرسة لإداري / إدارية</option><option value="school_staff">إدارة المدرسة لعامل / عاملة</option></select>
+ <label>نظام الأسماء</label><select id="aiBatch"><option value="single">فردية</option><option value="batch">جماعية / عدة أسماء</option></select>
+ <div class="grid2"><div><label>اسم المرسل</label><input id="aiSender" placeholder="اسم المرسل"></div><div id="aiRecipientWrap"><label>اسم المكرّم</label><input id="aiRecipient" placeholder="اسم المكرّم"></div></div>
+ <div id="aiBatchWrap" class="hidden"><label>الأسماء</label><textarea id="aiNames" placeholder="كل اسم في سطر مستقل"></textarea></div>
+ <label>سبب التكريم</label><input id="aiReason" placeholder="مثال: التفوق الدراسي والمثابرة">
+ <div class="chips" id="topicChips"></div>
+ <label>عبارة ختامية</label><select id="aiClosing"><option>متمنين له دوام التوفيق والنجاح والتميز في مسيرته العلمية والعملية.</option><option>سائلين المولى عز وجل أن يبارك في جهوده وأن ينفع به دينه ووطنه.</option><option>راجين له مزيداً من العطاء والإبداع والتألق الدائم.</option><option>فلكم منا كل الشكر والتقدير والامتنان على هذا الجهد المبارك.</option></select>
+ <label>العنوان المقترح (قابل للتعديل)</label><input id="aiTitle">
+ <label>العبارة التمهيدية المقترحة (قابلة للتعديل)</label><textarea id="aiIntro"></textarea>
+ <label>النص المقترح (قابل للتعديل)</label><textarea id="aiBody"></textarea>
+ <button class="primary" style="width:100%;margin-top:16px" id="applyAi">توليد النص وتطبيقه على الشهادة فوراً</button>
+</div></div>
+<script>
+(()=>{
+'use strict';
+const $=id=>document.getElementById(id);let saveTimer=null;
+const state={mode:'teacher',target:'teacher',tone:'eloquent',batch:false,index:0,theme:'navy',logo:null,template:null,hideFrame:false,verticalShift:100,safeMargin:18,horizontalShift:0,customFont:null,fontData:null,logoPosition:'top',preset:'classic',logoWatermark:true,logoOpacity:0.08,logoWatermarkSize:44,footerMarkText:'مصمم شهادات التقدير الذكـــnag3madــي'};
+const themes={navy:{bg:'#fcfdff',primary:'#14367d',secondary:'#c5a059',text:'#1e293b',muted:'#475569'},emerald:{bg:'#fbfdfc',primary:'#245854',secondary:'#b89758',text:'#1f3330',muted:'#576e6a'},warm:{bg:'#fdfbf7',primary:'#785532',secondary:'#c9a66b',text:'#382b1c',muted:'#6e5d49'}};
+const templates={
+teacher:{sender:'اسم المعلم / المعلمة',recipient:'اسم الطالب / الطالبة',defaultSender:'أ. نجيب عماد',defaultRecipient:'سارة جميل',header:'مدرسة ٢٢ مايو للتعليم الأساسي و الثانوي',sign:'مشرف أنشطة التربية الفنية',topics:['التفوق الدراسي والدرجة الكاملة','الانضباط والمشاركة الصفية','حفظ القرآن الكريم','تحسن المستوى الدراسي'],eloquent:['شهادة شكر وتقدير','يسر قسم التربية الفنية بالمدرسة أن يتقدم بخالص التهنئة والتقدير إلى الطالبة','وذلك تقديراً لإبداعها وتميزها الفني، ومشاركتها الفاعلة في أنشطة القسم. سائلين المولى عز وجل لها مزيداً من التألق والنجاح.'],formal:['شهادة تفوق وتميز','يمنح معلم المادة هذه الشهادة التقديرية إلى الطالب','تقديراً لالتزامه الدراسي وانضباطه وحصوله على نتائج متميزة في المادة الدراسية، مع أطيب التمنيات له بمزيد من التقدم والنجاح.'],warm:['شهادة إبداع وتألق','بكل فخر واعتزاز يتقدم معلمك بالتهنئة القلبية إلى الطالب المبدع','لما أبداه من همة عالية ومثابرة رائعة وحرص دائم على التعلم والتميز، فكنت مثالاً يحتذى به في الجد والاجتهاد.']},
+student:{sender:'اسم الطالب / الطلبة المرسلين',recipient:'اسم المعلم / المعلمة المكرم',defaultSender:'أبناؤكم طلبة الصف',defaultRecipient:'الأستاذ الفاضل / عبدالرحمن السالم',header:'رسالة وفاء وعرفان من الطلبة',sign:'مقدمو الشهادة',topics:['الجهود المخلصة في شرح الدروس','التشجيع المستمر والدعم التربوي','يوم المعلم العالمي','ختام الفصل الدراسي'],eloquent:['شهادة شكر وعرفان وامتنان','نتقدم نحن طلابكم بأسمى آيات الشكر والعرفان والامتنان إلى معلمنا الفاضل','تقديراً لعطائكم اللامحدود، وصبركم الجميل، ورسالتكم السامية في إنارة عقولنا بالعلم والقيم النبيلة، فلكم منا كل المحبة والتقدير.'],formal:['شهادة تقدير وعرفان','يتقدم طلاب المدرسة بوافر الشكر والتقدير إلى الأستاذ الفاضل','وذلك عرفاناً بجهوده التعليمية المخلصة وما قدمه من دعم وتوجيه أسهم في نجاحنا وتفوقنا الدراسي، سائلين الله له دوام التوفيق.'],warm:['وسام شكر وامتنان','من قلوب تفيض بالمحبة والوفاء نهدي هذه الشهادة إلى معلمنا القدير','شكراً لكل كلمة طيبة زرعت فينا الأمل، ولكل جهد بذلته لتصنع منا جيلاً واعداً، ستبقى بصمتك خالدة في ذاكرتنا ما حيينا.']},
+school_teacher:{sender:'اسم مدير / مديرة المدرسة',recipient:'اسم المعلم / المعلمة',defaultSender:'مدير المدرسة / أ. صالح المنصور',defaultRecipient:'الأستاذ / خالد بن ناصر الحربي',header:'إدارة المدرسة والأنشطة التربوية',sign:'اعتماد مدير المدرسة',topics:['التميز في الأداء التعليمي','تفعيل الأنشطة المدرسية','الانضباط الوظيفي والمبادرة','إعداد دروس نموذجية'],eloquent:['شهادة شكر وتقدير','تتقدم إدارة المدرسة بخالص الشكر والتقدير إلى الأستاذ الفاضل','وذلك نظير جهوده المخلصة وعطائه التربوي المتميز خلال العام الدراسي، وحرصه الدائم على الارتقاء بالعملية التعليمية، متمنين له دوام التوفيق والسداد.'],formal:['شهادة تقدير وظيفي','تمنح إدارة المدرسة هذه الشهادة التقديرية للأستاذ','تقديراً لأدائه المتميز وانضباطه المهني وإسهاماته الفاعلة في تحقيق أهداف المدرسة التربوية والتعليمية.'],warm:['شهادة شكر واعتزاز','بكل تقدير واعتزاز تتقدم أسرة المدرسة بالشكر الجزيل للأستاذ القدير','لما يبذله من تفانٍ وإخلاص في تربية الأجيال وبناء العقول، فكان نموذجاً مشرفاً للمعلم المربي والمبدع.']},
+school_staff:{sender:'اسم مدير / مديرة المدرسة',recipient:'اسم الموظف / العامل المكرم',defaultSender:'مدير المدرسة / أ. صالح المنصور',defaultRecipient:'الأستاذ / فهد بن سعد',header:'إدارة المدرسة والشؤون الإدارية',sign:'اعتماد مدير المدرسة',topics:['الإخلاص والتفاني في العمل','الانضباط الإداري والتعاون','المساهمة في تنظيم الفعاليات','خدمة البيئة المدرسية'],eloquent:['شهادة شكر وتقدير','تتقدم إدارة المدرسة بجزيل الشكر والامتنان إلى الأستاذ الفاضل','تقديراً لتفانيه في أداء مهامه، وانضباطه الوظيفي، وإسهاماته الفاعلة في دعم مسيرة المدرسة وخدمة منسوبيها، سائلين الله له دوام التوفيق.'],formal:['شهادة تقدير وإشادة','تمنح إدارة المدرسة هذه الشهادة التقديرية إلى','نظير التزامه الوظيفي وإتقانه للعمل وتعاونه المستمر مع فريق العمل بما يخدم مصلحة المدرسة وطلابها.'],warm:['شهادة وفاء وتقدير','تتقدم إدارة المدرسة ومنسوبوها بخالص الشكر والامتنان إلى','تقديراً لجهوده المباركة وعطائه المستمر في تهيئة البيئة المدرسية، فلكم منا كل الشكر والتقدير.']},
+school_student:{sender:'اسم مدير / مديرة المدرسة',recipient:'اسم الطالب / الطالبة',defaultSender:'مدير المدرسة / أ. صالح المنصور',defaultRecipient:'الطالب / عبدالله بن يوسف',header:'إدارة المدرسة والأنشطة الطلابية',sign:'اعتماد مدير المدرسة',topics:['التفوق العلمي والحصول على المراكز الأولى','التميز السلوكي والأخلاق الفاضلة','المشاركة في الإذاعة والأنشطة','الالتزام بالحضور وعدم الغياب'],eloquent:['شهادة تفوق وتقدير','تتقدم إدارة المدرسة بخالص التهنئة والتقدير إلى الطالب المتفوق','وذلك نظير تفوقه العلمي واجتهاده المثمر خلال العام الدراسي، وحرصه الدائم على التميز والالتزام، متمنين له دوام النجاح والتألق.'],formal:['شهادة شكر وتفوق','تمنح إدارة المدرسة هذه الشهادة للطالب','تقديراً لتحصيله العلمي المتميز والتزامه بالأنظمة المدرسية ومشاركته الفاعلة في الأنشطة الطلابية.'],warm:['شهادة فخر واعتزاز','تفتخر إدارة المدرسة بتهنئة الطالب المتميز','على ما حققه من إنجاز وتفوق مشرف يرفع اسم مدرسته وأسرته، مع أصدق الدعوات له بمستقبل حافل بالنجاحات.']}};
+templates.school_admin={...templates.school_staff,sender:'اسم مدير / مديرة المدرسة',recipient:'اسم الإداري / الإدارية',defaultRecipient:'الأستاذ / الإداري المتميز',header:'إدارة المدرسة والشؤون الإدارية',sign:'اعتماد مدير المدرسة',topics:['الكفاءة الإدارية والتنظيم','سرعة الإنجاز ودقة المتابعة','التعاون وخدمة المجتمع المدرسي','المبادرة وتطوير العمل'],eloquent:['شهادة شكر وتقدير','تتقدم إدارة المدرسة بخالص الشكر والتقدير إلى الإداري / الإدارية','تقديراً لكفاءته الإدارية وحسن تنظيمه ومتابعته الدقيقة، وإسهامه في تطوير العمل المدرسي وخدمة المجتمع التعليمي.'],formal:['شهادة تقدير إداري','تمنح إدارة المدرسة هذه الشهادة التقديرية إلى الإداري / الإدارية','تقديراً لكفاءته المهنية والتزامه بالأنظمة وإتقانه للمهام الإدارية الموكلة إليه.'],warm:['شهادة امتنان واعتزاز','بكل فخر واعتزاز تتقدم أسرة المدرسة بالشكر إلى الإداري / الإدارية','عرفاناً بعطائه المتواصل وروحه المتعاونة ومبادرته الإيجابية التي كان لها أثر طيب في بيئة العمل المدرسية.']};
+function key(){return state.mode==='school'?'school_'+state.target:state.mode}
+function cfg(){return templates[key()]||templates.teacher}
+function names(){return state.batch?($('batchNames').value.split(/\r?\n/).map(x=>x.trim()).filter(Boolean)):[$('recipient').value.trim()||'اسم المكرّم']}
+function refreshPager(){let a=names();state.index=Math.min(state.index,Math.max(0,a.length-1));$('pageStatus').textContent=(state.index+1)+' من '+a.length;$('prevBtn').disabled=state.index===0;$('nextBtn').disabled=state.index>=a.length-1}
+function setSmart(reset=true){let c=cfg(),t=c[state.tone];$('senderLabel').textContent=c.sender;$('recipientLabel').textContent=c.recipient;if(reset){$('sender').value=(c.defaultSender||'').replace(/^الأستاذ(?:ة)?\s*\/\s*/, '').trim()||'محمد بن عبدالله';$('recipient').value=c.defaultRecipient;$('org').value=c.header;if(!$('subject').value)$('subject').value='التربية الفنية'}$('certTitle').value=t[0];$('intro').value=t[1];$('body').value=t[2];render()}
+function roundedRect(ctx,x,y,w,h,r){ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.stroke()}
+function wrap(ctx,text,x,y,maxWidth,lineHeight){let words=text.split(/\s+/),line='',yy=y;for(let word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=word;yy+=lineHeight}else line=test}if(line)ctx.fillText(line,x,yy)}
+function drawPreset(ctx,w,h,preset,th){
+ ctx.save();let bg='#f8fafc',line='#365b82',accent='#b58b45';
+ const palettes={classic:['#f8fafc','#234d77','#b58b45'],royal:['#f5f8fb','#1f4e79','#9b7a3c'],emerald:['#f4faf7','#2e6a61','#9a7b42'],sunset:['#fbfaf8','#765e54','#b28b67'],lavender:['#faf8fc','#66557f','#a78b63'],minimal:['#fbf9f4','#6c6255','#b38a4e'],science:['#f2f9fb','#21677c','#8aa9ad'],sky:['#f2f8fc','#3c7094','#a47e45']};
+ [bg,line,accent]=palettes[preset]||palettes.classic;ctx.fillStyle=bg;ctx.fillRect(0,0,w,h);
+ // إطار رسمي مزدوج مع زوايا زخرفية هادئة
+ ctx.strokeStyle=line;ctx.lineWidth=14;ctx.strokeRect(54,54,w-108,h-108);ctx.strokeStyle=accent;ctx.lineWidth=4;ctx.strokeRect(82,82,w-164,h-164);ctx.strokeStyle=line;ctx.lineWidth=2;ctx.strokeRect(102,102,w-204,h-204);
+ ctx.fillStyle=accent;[[82,82],[w-122,82],[82,h-122],[w-122,h-122]].forEach(([x,y])=>{ctx.fillRect(x,y,40,40);ctx.clearRect(x+10,y+10,20,20)});
+ // اختلافات هادئة بين القوالب بدون ألوان داكنة
+ ctx.globalAlpha=.12;ctx.fillStyle=accent;
+ if(preset==='royal'||preset==='classic'){ctx.fillRect(0,0,w,110);ctx.fillRect(0,h-110,w,110)}
+ if(preset==='emerald'){for(let i=0;i<9;i++){ctx.beginPath();ctx.arc(130+i*w/9,145,24,0,Math.PI*2);ctx.fill()}}
+ if(preset==='sunset'||preset==='minimal'){ctx.fillRect(0,0,w,75);ctx.fillRect(0,h-75,w,75)}
+ if(preset==='lavender'){ctx.beginPath();ctx.arc(w*.12,h*.18,180,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(w*.88,h*.82,220,0,Math.PI*2);ctx.fill()}
+ if(preset==='science'||preset==='sky'){for(let x=140;x<w;x+=180)for(let y=150;y<h;y+=180)ctx.beginPath(),ctx.arc(x,y,12,0,Math.PI*2),ctx.fill()}
+ ctx.globalAlpha=1;ctx.restore();
+}
+function render(override=null){
+ const can=$('certCanvas'),ctx=can.getContext('2d'),land=$('orientation').value==='landscape',w=land?2526:1785,h=land?1785:2526;can.width=w;can.height=h;
+ const th=themes[state.theme],font=$('font').value;ctx.clearRect(0,0,w,h);function val(id,fallback){let e=$(id);return e?e.value:fallback}function num(id,fallback){let e=$(id);return e?+e.value:fallback}
+ if(state.template){ctx.drawImage(state.template,0,0,w,h);if(!state.hideFrame){ctx.strokeStyle=th.secondary;ctx.lineWidth=7;ctx.strokeRect(60,60,w-120,h-120)}}else{drawPreset(ctx,w,h,state.preset,th)}
+ const cx=w/2+state.horizontalShift, safeW=w*(1-(state.safeMargin/100)*2);ctx.textAlign='center';ctx.textBaseline='alphabetic';ctx.direction='rtl';
+ // علامة مائية وسطية للشعار: خلف النص وبشفافية منخفضة جداً
+ if(state.logo&&state.logoWatermark){ctx.save();ctx.globalAlpha=state.logoOpacity;let maxW=w*state.logoWatermarkSize/100,maxH=h*(land ? .52 : .42),scale=Math.min(maxW/state.logo.width,maxH/state.logo.height),ww=state.logo.width*scale,hh=state.logo.height*scale;ctx.drawImage(state.logo,cx-ww/2,h/2-hh/2,ww,hh);ctx.restore()}
+ function centered(text,y,size,color,weight='600',max=safeW,family=font){let s=size;ctx.font=`${weight} ${s}px ${family}`;while(s>18&&ctx.measureText(text).width>max){s-=2;ctx.font=`${weight} ${s}px ${family}`}ctx.fillStyle=color;ctx.fillText(text,cx,y);return s}function centeredWrap(text,y,size,color,weight,family,max=safeW,lineHeight){ctx.font=`${weight} ${size}px ${family}`;let words=String(text||'').split(/\s+/),line='',yy=y,lines=0;for(const word of words){let test=line?line+' '+word:word;if(ctx.measureText(test).width>max&&line){ctx.fillText(line,cx,yy);line=word;yy+=lineHeight;lines++}else line=test}if(line){ctx.fillText(line,cx,yy);lines++}return y+Math.max(1,lines)*lineHeight}
+ let y=(land?150:190)+state.verticalShift;
+ if(state.logo){let hh=land?150:180,ww=hh*state.logo.width/state.logo.height,pos=state.logoPosition;if(pos==='top'){ctx.drawImage(state.logo,cx-ww/2,y-35,ww,hh);y+=hh+10}else if(pos==='bottom'){ctx.drawImage(state.logo,cx-ww/2,h-(land?190:235),ww,hh)}else{let sideX=pos==='right'?w*.13:w*.87;ctx.drawImage(state.logo,sideX-ww/2,y-20,ww,hh)}}
+ y=Math.max(y,land?170:220);centered($('org').value,y,num('sizeOrg',44),th.muted,'bold',safeW,val('fontOrg',font));y+=land?118:140;
+ centered($('certTitle').value,y,num('sizeTitle',+$('titleSize').value),$('titleColor').value,'bold',safeW,val('fontTitle',font));y+=land?58:68;ctx.strokeStyle=th.secondary;ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(cx-240,y);ctx.lineTo(cx+240,y);ctx.stroke();y+=land?82:102;
+ ctx.fillStyle=$('bodyColor').value;y=centeredWrap($('intro').value,y,num('sizeIntro',46),$('bodyColor').value,'600',val('fontIntro',font),safeW,num('sizeIntro',46)*1.65)+ (land?28:36);
+ let list=names(),recipient=override!==null?override:(list[state.index]||'اسم المكرّم');centered(recipient,y,num('sizeName',+$('nameSize').value),$('nameColor').value,'bold',safeW,val('fontName',font));y+=land?88:104;
+ centered($('className').value,y,num('sizeClass',+$('bodySize').value),$('bodyColor').value,'600',safeW,val('fontClass',font));y+=land?88:104;
+ ctx.fillStyle=$('bodyColor').value;ctx.font=`500 ${num('sizeBody',+$('bodySize').value)}px ${val('fontBody',font)}`;wrap(ctx,$('body').value,cx,y,safeW,Math.round(num('sizeBody',+$('bodySize').value)*1.8));
+ let fy=h-(land?225:285),off=land?520:380;ctx.fillStyle=th.muted;ctx.font=`bold 38px ${font}`;ctx.fillText('التاريخ',cx+off,fy-55);ctx.fillStyle=$('bodyColor').value;ctx.font=`600 40px ${font}`;let date=$('date').value;if(date){let d=new Date(date+'T00:00:00');date=d.getFullYear()+'/'+String(d.getMonth()+1).padStart(2,'0')+'/'+String(d.getDate()).padStart(2,'0')}ctx.fillText(date,cx+off,fy+10);
+ ctx.fillStyle=th.muted;ctx.font=`bold 38px ${font}`;let subject=$('subject').value.trim(),signText=(cfg().sign&&cfg().sign!=='توقيع المعلم')?cfg().sign:(subject?'مدرس مادة '+subject:cfg().sign);ctx.fillText(signText,cx-off,fy-55);ctx.fillStyle=$('senderColor').value;ctx.font=`bold ${num('sizeSender',+$('senderSize').value)}px ${val('fontSender',font)}`;let teacher=$('sender').value.trim();teacher=teacher.replace(/^الأستاذ(?:ة)?\s*\/\s*/,'').replace(/^أ\.\s*/,'').trim();ctx.fillText(teacher?'أ. '+teacher:$('sender').value,cx-off,fy+10);
+ // علامة مائية سفلية صغيرة ثابتة وواضحة على كل الخلفيات
+ ctx.save();ctx.font=`600 18px 'Cairo',sans-serif`;ctx.fillStyle='#475569';ctx.globalAlpha=.92;ctx.textAlign='center';ctx.shadowColor='#ffffff';ctx.shadowBlur=8;ctx.fillText('مصمم شهادات التقدير الذكـــnag3madــي',cx,h-32);ctx.restore();
+ $('resolution').textContent=w+' × '+h+' بكسل';$('verticalShiftVal').textContent=(state.verticalShift>=0?'+':'')+state.verticalShift+'px';$('safeMarginVal').textContent=state.safeMargin+'%';$('horizontalShiftVal').textContent=(state.horizontalShift>0?'+':'')+state.horizontalShift+'px';refreshPager();scheduleAutosave();
+}
+function loadImage(file,cb){if(!file)return;let reader=new FileReader();reader.onload=()=>{let img=new Image();img.onload=()=>cb(img,reader.result);img.src=reader.result};reader.readAsDataURL(file)}
+function download(name){render();const can=$('certCanvas');if(can.toBlob){can.toBlob(blob=>{if(!blob)return;let a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1500)},'image/png')}else{let a=document.createElement('a');a.href=can.toDataURL('image/png');a.download=name;document.body.appendChild(a);a.click();a.remove()}}
+function getPdfLib(){return window.jspdf&&window.jspdf.jsPDF?window.jspdf.jsPDF:null}
+function pdfPage(){let portrait=$('orientation').value==='portrait';return {portrait,w:portrait?210:297,h:portrait?297:210}}
+function addCanvasToPdf(pdf,data){let page=pdfPage();pdf.addImage(data,'PNG',0,0,page.w,page.h,undefined,'FAST');return pdf}
+async function exportPdf(){let JsPDF=getPdfLib();if(!JsPDF){alert('تعذر تحميل محرك PDF؛ تحقق من اتصال الإنترنت ثم أعد فتح التطبيق.');return}render();let page=pdfPage(),pdf=new JsPDF({orientation:page.portrait?'portrait':'landscape',unit:'mm',format:'a4',compress:true}),data=$('certCanvas').toDataURL('image/png');addCanvasToPdf(pdf,data);pdf.save('شهادة-'+(names()[state.index]||'تقدير')+'.pdf')}
+async function exportPdfAll(){let JsPDF=getPdfLib();if(!JsPDF){alert('تعذر تحميل محرك PDF؛ تحقق من اتصال الإنترنت ثم أعد فتح التطبيق.');return}let list=names();if(!list.length){alert('أضف أسماء المكرّمين أولاً.');return}let original=state.index,page=pdfPage(),pdf=new JsPDF({orientation:page.portrait?'portrait':'landscape',unit:'mm',format:'a4',compress:true});$('downloadPdfAll').disabled=true;$('downloadPdfAll').textContent='جارٍ تجهيز PDF...';try{for(let i=0;i<list.length;i++){state.index=i;render();if(i)pdf.addPage('a4',page.portrait?'portrait':'landscape');addCanvasToPdf(pdf,$('certCanvas').toDataURL('image/png'))}state.index=original;render();pdf.save('شهادات-التقدير-'+new Date().toISOString().slice(0,10)+'.pdf')}finally{$('downloadPdfAll').disabled=false;$('downloadPdfAll').textContent='تصدير الشهادات PDF'}}
+function canvasBlob(){return new Promise((resolve,reject)=>$('certCanvas').toBlob(b=>b?resolve(b):reject(new Error('تعذر إنشاء صورة الشهادة')),'image/png'))}
+function zipU16(n){return new Uint8Array([n&255,(n>>>8)&255])}
+function zipU32(n){return new Uint8Array([n&255,(n>>>8)&255,(n>>>16)&255,(n>>>24)&255])}
+function zipCrc(data){let table=zipCrc.table;if(!table){table=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);table[n]=c>>>0}zipCrc.table=table}let c=0xffffffff;for(const b of data)c=table[(c^b)&255]^(c>>>8);return (c^0xffffffff)>>>0}
+function zipCat(...parts){let total=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(total),at=0;for(const part of parts){out.set(part,at);at+=part.length}return out}
+async function createZip(entries){let locals=[],central=[],offset=0;for(const entry of entries){let name=new TextEncoder().encode(entry.name),data=new Uint8Array(await entry.blob.arrayBuffer()),crc=zipCrc(data);let local=zipCat(zipU32(0x04034b50),zipU16(20),zipU16(0x800),zipU16(0),zipU16(0),zipU16(0),zipU32(crc),zipU32(data.length),zipU32(data.length),zipU16(name.length),zipU16(0),name,data);locals.push(local);let cen=zipCat(zipU32(0x02014b50),zipU16(20),zipU16(20),zipU16(0x800),zipU16(0),zipU16(0),zipU16(0),zipU32(crc),zipU32(data.length),zipU32(data.length),zipU16(name.length),zipU16(0),zipU16(0),zipU16(0),zipU16(0),zipU32(0),zipU32(offset),name);central.push(cen);offset+=local.length}let centralSize=central.reduce((n,x)=>n+x.length,0),end=zipCat(zipU32(0x06054b50),zipU16(0),zipU16(0),zipU16(entries.length),zipU16(entries.length),zipU32(centralSize),zipU32(offset),zipU16(0));return new Blob([...locals,...central,end],{type:'application/zip'})}
+async function downloadZip(){let list=names();if(!list.length){alert('أضف أسماء المكرّمين أولاً.');return}let original=state.index,entries=[];$('downloadZip').disabled=true;$('downloadZip').textContent='جارٍ تجهيز ZIP...';try{for(let i=0;i<list.length;i++){state.index=i;render();let blob=await canvasBlob(),safe=list[i].replace(/[\\/:*?"<>|]/g,'_').trim()||('مكرّم-'+(i+1));entries.push({name:'شهادات التقدير/شهادة-'+(i+1)+'-'+safe+'.png',blob})}state.index=original;render();let out=await createZip(entries),a=document.createElement('a'),url=URL.createObjectURL(out);a.href=url;a.download='شهادات-التقدير-'+new Date().toISOString().slice(0,10)+'.zip';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000)}catch(e){alert('تعذر إنشاء ملف ZIP: '+e.message)}finally{$('downloadZip').disabled=false;$('downloadZip').textContent='تنزيل الشهادات ZIP'}}
+function switchBatch(on){state.batch=on;state.index=0;$('singleMode').classList.toggle('active',!on);$('batchMode').classList.toggle('active',on);$('recipientWrap').classList.toggle('hidden',on);$('batchWrap').classList.toggle('hidden',!on);render()}
+$('roleButtons').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.mode=b.dataset.mode;$('roleButtons').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));$('schoolTargets').classList.toggle('hidden',state.mode!=='school');setSmart(true)});
+$('schoolTargets').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.target=b.dataset.target;$('schoolTargets').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));setSmart(true)});
+$('tone').onchange=e=>{state.tone=e.target.value;setSmart(false)};
+$('singleMode').onclick=()=>switchBatch(false);$('batchMode').onclick=()=>switchBatch(true);
+$('prevBtn').onclick=()=>{state.index=Math.max(0,state.index-1);render()};$('nextBtn').onclick=()=>{state.index=Math.min(names().length-1,state.index+1);render()};
+$('orientation').onchange=render;
+$('themes').querySelectorAll('button').forEach(b=>b.onclick=()=>{state.theme=b.dataset.theme;$('themes').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));let t=themes[state.theme];$('titleColor').value=t.primary;$('nameColor').value=t.secondary;$('bodyColor').value=t.text;$('senderColor').value=t.primary;render()});
+['sender','subject','recipient','className','batchNames','org','certTitle','intro','body','date','font','titleColor','nameColor','bodyColor','senderColor','titleSize','nameSize','bodySize','senderSize'].forEach(id=>$(id).addEventListener('input',()=>{for(let [a,b] of [['titleSize','titleSizeVal'],['nameSize','nameSizeVal'],['bodySize','bodySizeVal'],['senderSize','senderSizeVal']])$(b).textContent=$(a).value+'px';render()}));
+['fontOrg','fontTitle','fontIntro','fontName','fontClass','fontBody','fontSender','sizeOrg','sizeTitle','sizeIntro','sizeName','sizeClass','sizeBody','sizeSender'].forEach(id=>{let e=$(id);if(e)e.addEventListener('input',render)});
+function selectPreset(name){state.preset=name;state.template=null;$('templateFile').value='';$('presetGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.preset===name));render()}
+$('presetGrid').querySelectorAll('button').forEach(b=>b.onclick=()=>selectPreset(b.dataset.preset));
+function normalizeNames(text){return [...new Set(String(text||'').split(/[\n,;\t]+/).map(x=>x.replace(/^[\s•●\-–—]+|[\s]+$/g,'').trim()).filter(x=>x&&x.length<160))]}
+function applyImportedNames(list){list=normalizeNames(list.join('\n'));if(!list.length){$('importStatus').textContent='لم يتم العثور على أسماء صالحة.';return}let existing=state.batch?names():[];let merged=[...new Set(existing.concat(list))];$('batchNames').value=merged.join('\n');switchBatch(true);state.index=0;render();$('importStatus').textContent='تمت إضافة '+merged.length+' اسماً. يمكنك تعديل القائمة ثم الضغط على «تنزيل جميع الشهادات».';try{localStorage.setItem('nag3mad_batch_names',merged.join('\n'))}catch(e){}}
+async function readNamesFile(file){let ext=file.name.toLowerCase().split('.').pop();if(ext==='txt'||ext==='csv'){return normalizeNames(await file.text())}let buf=await file.arrayBuffer();if((ext==='xlsx'||ext==='xls')&&window.XLSX){let wb=XLSX.read(buf,{type:'array'}),rows=[];wb.SheetNames.forEach(n=>{let data=XLSX.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:false});data.forEach(r=>rows.push(r.join(' ')))});return normalizeNames(rows.join('\n'))}if(ext==='docx'&&window.JSZip){let zip=await JSZip.loadAsync(buf),xml=await zip.file('word/document.xml').async('string'),text=xml.replace(/<w:tab[^>]*\/>/g,'\t').replace(/<w:br[^>]*\/>/g,'\n').replace(/<\/w:p>/g,'\n').replace(/<[^>]+>/g,'');return normalizeNames(text)}throw new Error('تعذر قراءة الملف؛ تأكد من تحميل المكتبات أو استخدم CSV/TXT')}
+$('namesFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let list=await readNamesFile(f);$('namesPaste').value=list.join('\n');$('importStatus').textContent='تمت قراءة '+list.length+' اسماً من الملف. اضغط «إضافة الأسماء إلى القائمة».'}catch(err){$('importStatus').textContent=err.message}};
+$('importNames').onclick=()=>applyImportedNames(normalizeNames($('namesPaste').value));$('clearImportedNames').onclick=()=>{$('namesPaste').value='';$('batchNames').value='';state.index=0;refreshPager();render();$('importStatus').textContent='تم مسح قائمة الأسماء.'};
+$('logoFile').onchange=e=>loadImage(e.target.files[0],img=>{state.logo=img;render()});$('logoPosition').onchange=e=>{state.logoPosition=e.target.value;render()};$('logoWatermark').onchange=e=>{state.logoWatermark=e.target.checked;render()};$('logoOpacity').oninput=e=>{state.logoOpacity=+e.target.value/100;$('logoOpacityVal').textContent=e.target.value+'%';render()};$('logoWatermarkSize').oninput=e=>{state.logoWatermarkSize=+e.target.value;$('logoWatermarkSizeVal').textContent=e.target.value+'%';render()};$('templateFile').onchange=e=>loadImage(e.target.files[0],img=>{state.template=img;$('presetGrid').querySelectorAll('button').forEach(x=>x.classList.remove('active'));render()});
+$('removeLogo').onclick=()=>{state.logo=null;$('logoFile').value='';render()};$('removeTemplate').onclick=()=>{state.template=null;$('templateFile').value='';state.preset='classic';$('presetGrid').querySelectorAll('button').forEach(x=>x.classList.toggle('active',x.dataset.preset==='classic'));render()};
+$('hideFrame').onclick=()=>{state.hideFrame=!state.hideFrame;$('hideFrame').textContent='إخفاء الإطار فوق القالب: '+(state.hideFrame?'نعم':'لا');render()};
+$('saveAssets').onclick=()=>{try{localStorage.setItem('nag3mad_school_logo',state.logo?state.logo.src:'');localStorage.setItem('nag3mad_cert_template',state.template?state.template.src:'');alert('تم حفظ الأصول في هذا المتصفح.')}catch(e){alert('تعذر الحفظ؛ قد تكون الصورة كبيرة جداً.')}};
+$('downloadPng').onclick=()=>{render();download('شهادة-'+(names()[state.index]||'تقدير')+'.png')};$('downloadPdf').onclick=exportPdf;$('downloadPdfAll').onclick=exportPdfAll;
+$('downloadZip').onclick=downloadZip;
+$('printBtn').onclick=()=>window.print();
+function openAi(){let k=key();$('aiRole').value=k;$('aiBatch').value=state.batch?'batch':'single';$('aiSender').value=$('sender').value;$('aiRecipient').value=$('recipient').value;$('aiNames').value=$('batchNames').value;$('aiReason').value='';let c=templates[k];$('topicChips').innerHTML='';c.topics.forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent='+ '+t;b.onclick=()=>$('aiReason').value=t;$('topicChips').appendChild(b)});toggleAiBatch();generateAiDraft();$('aiBackdrop').classList.remove('hidden')}
+function toggleAiBatch(){let batch=$('aiBatch').value==='batch';$('aiRecipientWrap').classList.toggle('hidden',batch);$('aiBatchWrap').classList.toggle('hidden',!batch)}
+$('openAi').onclick=openAi;$('closeAi').onclick=()=>$('aiBackdrop').classList.add('hidden');$('aiBackdrop').onclick=e=>{if(e.target===$('aiBackdrop'))$('aiBackdrop').classList.add('hidden')};$('aiBatch').onchange=toggleAiBatch;
+function generateAiDraft(){let role=$('aiRole').value,c=templates[role]||templates.teacher,reason=$('aiReason').value.trim()||c.topics[0],closing=$('aiClosing').value;let t=c[$('tone').value]||c.eloquent;$('aiTitle').value=t[0];$('aiIntro').value=t[1];let prefix=role==='student'?'تقديراً وعرفاناً بجهودكم المباركة في ':role==='school_teacher'?'تقديراً لعطائكم التربوي المتميز في ':role==='school_staff'||role==='school_admin'?'تقديراً لإخلاصكم وتفانيكم المثمر في ':'وذلك نظير تميزه المشهود في ';$('aiBody').value=prefix+reason+'، '+closing} 
+$('aiReason').oninput=generateAiDraft;$('aiClosing').onchange=generateAiDraft;
+$('aiRole').onchange=()=>{let c=templates[$('aiRole').value];$('aiSender').value=c.defaultSender;$('aiRecipient').value=c.defaultRecipient;$('topicChips').innerHTML='';c.topics.forEach(t=>{let b=document.createElement('button');b.className='chip';b.textContent='+ '+t;b.onclick=()=>{$('aiReason').value=t;generateAiDraft()};$('topicChips').appendChild(b)});generateAiDraft()};
+$('applyAi').onclick=()=>{let role=$('aiRole').value;state.mode=role.startsWith('school_')?'school':role;state.target=role.startsWith('school_')?role.slice(7):'teacher';state.tone=$('tone').value;$('tone').value=state.tone;$('roleButtons').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.mode===state.mode));$('schoolTargets').classList.toggle('hidden',state.mode!=='school');$('schoolTargets').querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.target===state.target));let batch=$('aiBatch').value==='batch';switchBatch(batch);setSmart(false);$('sender').value=$('aiSender').value||templates[role].defaultSender;if(batch){$('batchNames').value=$('aiNames').value;state.index=0}else $('recipient').value=$('aiRecipient').value||templates[role].defaultRecipient;$('certTitle').value=$('aiTitle').value||$('certTitle').value;$('intro').value=$('aiIntro').value||$('intro').value;$('body').value=$('aiBody').value||$('body').value;render();$('aiBackdrop').classList.add('hidden')};
+
+// موضع النص والمنطقة الآمنة للقالب
+$('verticalShift').oninput=e=>{state.verticalShift=+e.target.value;render()};
+$('safeMargin').oninput=e=>{state.safeMargin=+e.target.value;render()};
+$('horizontalShift').oninput=e=>{state.horizontalShift=+e.target.value;render()};
+$('resetLayout').onclick=()=>{state.verticalShift=100;state.safeMargin=18;state.horizontalShift=0;$('verticalShift').value=100;$('safeMargin').value=18;$('horizontalShift').value=0;render()};
+$('smartFit').onclick=()=>{
+ let detected=state.template?18:12;
+ if(state.template){try{const probe=document.createElement('canvas');probe.width=300;probe.height=150;const pc=probe.getContext('2d');pc.drawImage(state.template,0,0,300,150);const d=pc.getImageData(0,0,300,150).data;let edge=0;for(let x=0;x<150;x++){let i=(75*300+x)*4,j=(75*300+(299-x))*4;let a=(d[i]+d[i+1]+d[i+2])/3,b=(d[j]+d[j+1]+d[j+2])/3;if(Math.abs(a-b)>22){edge=Math.max(edge,x/300*100);break}}detected=Math.min(35,Math.max(10,Math.round(edge+10)))}catch(e){detected=18}}
+ state.safeMargin=detected;$('safeMargin').value=detected;state.verticalShift=state.logoPosition==='top'?70:100;$('verticalShift').value=state.verticalShift;state.horizontalShift=0;$('horizontalShift').value=0;render();$('fontStatus').textContent='تمت الملاءمة الذكية: حُدّدت المنطقة الوسطى الآمنة وتوازن موضع الشعار والنص. راجع النتيجة وعدّلها عند الحاجة.'
+};
+
+// حقول النص الافتراضية: تحديد النص عند التركيز حتى يستبدله المستخدم بالكتابة مباشرة
+['sender','subject','recipient','className','org','certTitle','intro','body','aiSender','aiRecipient'].forEach(id=>{
+ const el=$(id); if(el) el.addEventListener('focus',()=>{if(el.value) el.select()});
+});
+
+// إدارة الخطوط المخصصة وحفظها محلياً في IndexedDB
+let fontDb=null;
+function openFontDb(){
+ return new Promise((resolve,reject)=>{
+  if(!('indexedDB' in window)){reject(new Error('IndexedDB غير مدعوم'));return}
+  const req=indexedDB.open('nag3mad_certificate_fonts',1);
+  req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('fonts'))req.result.createObjectStore('fonts')};
+  req.onsuccess=()=>{fontDb=req.result;resolve(fontDb)};
+  req.onerror=()=>reject(req.error);
+ });
+}
+async function storeFont(data){const db=fontDb||await openFontDb();return new Promise((resolve,reject)=>{const tx=db.transaction('fonts','readwrite');tx.objectStore('fonts').put(data,'activeFont');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function readFont(){const db=fontDb||await openFontDb();return new Promise((resolve,reject)=>{const req=db.transaction('fonts','readonly').objectStore('fonts').get('activeFont');req.onsuccess=()=>resolve(req.result||null);req.onerror=()=>reject(req.error)})}
+async function deleteFont(){const db=fontDb||await openFontDb();return new Promise((resolve,reject)=>{const tx=db.transaction('fonts','readwrite');tx.objectStore('fonts').delete('activeFont');tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function activateFont(data){
+ const family='Nag3madCustom';
+ const face=new FontFace(family,`url(${data})`);
+ await face.load();document.fonts.add(face);state.customFont=family;state.fontData=data;
+ let sel=$('font');let opt=sel.querySelector('option[data-custom="yes"]');
+ if(!opt){opt=document.createElement('option');opt.dataset.custom='yes';opt.value=`'${family}',sans-serif`;opt.textContent='الخط المحمّل (nag3mad)';sel.appendChild(opt)}
+ sel.value=opt.value;$('fontPreview').style.fontFamily=sel.value;$('fontPreview').textContent='أبجد هوز';render();
+}
+$('font').onchange=()=>{$('fontPreview').style.fontFamily=$('font').value;$('fontPreview').textContent='أبجد هوز';render()};
+$('fontPreview').style.fontFamily=$('font').value;
+$('fontFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();
+ reader.onload=async()=>{try{await activateFont(reader.result);$('fontStatus').textContent='تم تحميل الخط وتفعيله. اضغط «حفظ الخط» للاحتفاظ به على هذا الجهاز.'}catch(err){$('fontStatus').textContent='تعذر تحميل هذا الخط. جرّب ملف TTF أو OTF أو WOFF2 صالحاً.'}};
+ reader.readAsDataURL(file);
+};
+$('saveFont').onclick=async()=>{if(!state.fontData){$('fontStatus').textContent='حمّل ملف خط أولاً ثم احفظه.';return}try{await storeFont(state.fontData);$('fontStatus').textContent='تم حفظ الخط محلياً وسيُستعاد عند فتح الأداة في هذا المتصفح.'}catch(e){$('fontStatus').textContent='تعذر حفظ الخط؛ قد تكون مساحة التخزين غير متاحة.'}};
+$('clearFont').onclick=async()=>{try{await deleteFont()}catch(e){}state.fontData=null;state.customFont=null;let opt=$('font').querySelector('option[data-custom="yes"]');if(opt)opt.remove();$('font').value="'Cairo',sans-serif";$('fontPreview').style.fontFamily=$('font').value;$('fontFile').value='';$('fontStatus').textContent='أزيل الخط الإضافي من التخزين المحلي.';render()};
+(async()=>{try{let saved=await readFont();if(saved){await activateFont(saved);$('fontStatus').textContent='تم استعادة الخط المحفوظ تلقائياً.'}}catch(e){}})();
+
+function scheduleAutosave(){clearTimeout(saveTimer);saveTimer=setTimeout(()=>{try{localStorage.setItem('nag3mad_draft',JSON.stringify({logoPosition:state.logoPosition,logoWatermark:state.logoWatermark,logoOpacity:state.logoOpacity,logoWatermarkSize:state.logoWatermarkSize,verticalShift:state.verticalShift,safeMargin:state.safeMargin,horizontalShift:state.horizontalShift}))}catch(e){}},120)}
+try{const savedLogo=localStorage.getItem('nag3mad_school_logo'),savedTemplate=localStorage.getItem('nag3mad_cert_template');if(savedLogo){let im=new Image();im.onload=()=>{state.logo=im;render()};im.src=savedLogo}if(savedTemplate){let im2=new Image();im2.onload=()=>{state.template=im2;render()};im2.src=savedTemplate}}catch(e){}
+if(!$('date').value)$('date').value='2026-12-19';
+setSmart(true);
+})();
+</script>
+</body>
+</html>
